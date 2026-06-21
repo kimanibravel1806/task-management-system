@@ -1,6 +1,3 @@
-from datetime import datetime
-
-# Import validation functions
 from validation import (
     validate_task_title,
     validate_task_description,
@@ -10,14 +7,12 @@ from validation import (
 # Define tasks list
 tasks = []
 
-# Implement add_task function
+# Add a task
 def add_task(title, description, due_date):
-
-    if (
+    try:
         validate_task_title(title)
-        and validate_task_description(description)
-        and validate_due_date(due_date)
-    ):
+        validate_task_description(description)
+        validate_due_date(due_date)
 
         task = {
             "title": title,
@@ -27,20 +22,21 @@ def add_task(title, description, due_date):
         }
 
         tasks.append(task)
+        print("Task added successfully!")
 
-    print("Task added successfully!")
+    except ValueError as e:
+        print(e)
 
-# Implement mark_task_as_complete function
+# Mark task as complete
 def mark_task_as_complete(index, tasks=tasks):
-
     if 0 <= index < len(tasks):
         tasks[index]["completed"] = True
+        print("Task marked as complete!")
+    else:
+        print("Invalid task index.")
 
-    print("Task marked as complete!")
-
-# Implement view_pending_tasks function
+# View pending tasks
 def view_pending_tasks(tasks=tasks):
-
     pending_tasks = []
 
     for task in tasks:
@@ -49,18 +45,15 @@ def view_pending_tasks(tasks=tasks):
 
     return pending_tasks
 
-# Implement calculate_progress function
+# Calculate progress
 def calculate_progress(tasks=tasks):
-
     if len(tasks) == 0:
-        progress = 0
-    else:
-        completed = 0
+        return 0
 
-        for task in tasks:
-            if task["completed"]:
-                completed += 1
+    completed = 0
 
-        progress = (completed / len(tasks)) * 100
+    for task in tasks:
+        if task["completed"]:
+            completed += 1
 
-    return progress
+    return (completed / len(tasks)) * 100
